@@ -1,0 +1,4 @@
+Flask>=3.0,<4
+pymongo[srv]>=4.6,<5
+requests>=2.31
+openpyxl>=3.1,<4

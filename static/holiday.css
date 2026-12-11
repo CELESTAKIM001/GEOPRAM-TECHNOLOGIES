@@ -1,0 +1,36 @@
+/* Happy Holidays mode: floating balloons you can pop */
+#gp-holiday{position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden}
+.hb{position:absolute;bottom:-150px;left:0;width:calc(var(--s)*1px);height:calc(var(--s)*1.55px);padding:0;border:0;background:none;
+  pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  animation:hb-rise var(--d) linear forwards;will-change:transform}
+.hb-b{position:absolute;inset:0 0 auto 0;height:calc(var(--s)*1.2px);display:block;border-radius:50% 50% 48% 48%/58% 58% 42% 42%;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75) 0 7%,rgba(255,255,255,0) 22%),
+             radial-gradient(circle at 50% 40%,var(--c),color-mix(in srgb,var(--c) 70%,#000) 100%);
+  box-shadow:inset -6px -8px 14px rgba(0,0,0,.22),0 6px 14px rgba(0,0,0,.25);
+  transform-origin:50% 100%;animation:hb-sway var(--w) ease-in-out infinite alternate;transition:transform .15s}
+.hb:hover .hb-b{transform:scale(1.06)}
+.hb-b::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:9px;margin-left:-5px;background:var(--c);
+  clip-path:polygon(50% 0,100% 100%,0 100%);filter:brightness(.8)}
+.hb::after{content:"";position:absolute;left:50%;top:calc(var(--s)*1.2px + 3px);height:calc(var(--s)*.33px);width:1px;background:rgba(255,255,255,.55);
+  transform-origin:top;animation:hb-str var(--w) ease-in-out infinite alternate}
+@keyframes hb-rise{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx),calc(-100vh - 260px),0)}}
+@keyframes hb-sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes hb-str{from{transform:rotate(7deg)}to{transform:rotate(-7deg)}}
+.hp{position:fixed;width:8px;height:12px;border-radius:2px;pointer-events:none;z-index:46}
+.hring{position:fixed;border:3px solid rgba(255,255,255,.85);border-radius:50%;pointer-events:none;z-index:46}
+#gp-hpanel{position:fixed;left:18px;bottom:18px;z-index:58;display:flex;align-items:center;gap:12px;max-width:min(430px,calc(100vw - 100px));
+  padding:11px 14px;border-radius:16px;color:#fff;font:600 13.5px/1.35 'Poppins',system-ui,sans-serif;
+  background:linear-gradient(135deg,rgba(20,22,27,.94),rgba(60,10,14,.94));border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 30px rgba(0,0,0,.35);
+  animation:hp-in .6s .4s both}
+#gp-hpanel .hg{display:block}
+#gp-hpanel small{display:block;font-weight:500;color:#d9dae0;margin-top:2px}
+#gp-hpanel b{color:#ffd166}
+#gp-hpanel button{flex:none;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:999px;padding:6px 12px;font:600 12px 'Poppins',system-ui,sans-serif;cursor:pointer}
+#gp-hpanel button:hover{background:rgba(255,255,255,.12)}
+#gp-hmsg{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:59;pointer-events:none;color:#fff;text-align:center;
+  font:800 clamp(24px,5vw,44px)/1.15 'Poppins',system-ui,sans-serif;text-shadow:0 4px 24px rgba(0,0,0,.6);animation:hm 2.4s ease forwards}
+@keyframes hm{0%{opacity:0;transform:translate(-50%,20px) scale(.9)}15%,75%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-20px)}}
+@keyframes hp-in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+body.hol-off #gp-holiday{display:none}
+@media (max-width:600px){#gp-hpanel{left:10px;bottom:10px;padding:9px 11px;font-size:12.5px}#gp-hpanel small{display:none}}
+@media (prefers-reduced-motion:reduce){#gp-holiday{display:none}}
